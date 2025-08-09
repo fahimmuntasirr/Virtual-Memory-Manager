@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Virtual Memory Manager</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f8;
+        margin: 0;
+        padding: 0;
+      }
+      header {
+        background-color: #4a90e2;
+        color: white;
+        padding: 20px;
+        text-align: center;
+        font-size: 2rem;
+        font-weight: bold;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      main {
+        max-width: 700px;
+        margin: 30px auto;
+        background: white;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      label {
+        display: block;
+        margin-top: 15px;
+        font-weight: bold;
+      }
+      input,
+      select,
+      textarea,
+      button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 8px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 1rem;
+      }
+      button {
+        background-color: #4a90e2;
+        color: white;
+        cursor: pointer;
+        margin-top: 20px;
+        font-size: 1.1rem;
+      }
+      button:hover {
+        background-color: #357abd;
+      }
+      .result {
+        margin-top: 30px;
+        padding: 15px;
+        background-color: #eef5ff;
+        border-left: 5px solid #4a90e2;
+        font-family: monospace;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <header>Virtual Memory Manager</header>
+    <main>
+      <form method="POST">
+        <label for="num_frames">Number of Frames:</label>
+        <input
+          type="number"
+          id="num_frames"
+          name="num_frames"
+          min="1"
+          value="3"
+        />
+
+        <label for="tlb_size">TLB Size:</label>
+        <input type="number" id="tlb_size" name="tlb_size" min="1" value="2" />
+
+        <label for="replacement_strategy">Replacement Strategy:</label>
+        <select id="replacement_strategy" name="replacement_strategy">
+          <option value="FIFO">FIFO</option>
+          <option value="LRU">LRU</option>
+        </select>
+
+        <label for="access_sequence"
+          >Access Sequence (comma-separated page numbers):</label
+        >
+        <textarea id="access_sequence" name="access_sequence" rows="3">
+1,2,3,4,1,2,5,1,2,3,4,5</textarea
+        >
+
+        <button type="submit">Run Simulation</button>
+      </form>
+
+      {% if result %}
+      <div class="result">
+        {% if result %}
+        <div class="result-container">
+          <h3>Simulation Results</h3>
+          <div class="stats">
+            <p><strong>Total Accesses:</strong> {{ result.total_accesses }}</p>
+            <p><strong>Page Faults:</strong> {{ result.page_faults }}</p>
+            <p><strong>TLB Hits:</strong> {{ result.tlb_hits }}</p>
+            <p><strong>TLB Hit Rate:</strong> {{ result.tlb_hit_rate }}</p>
+            <p>
+              <strong>Page Fault Rate:</strong> {{ result.page_fault_rate }}
+            </p>
+          </div>
+
+          <h4>Simulation Log</h4>
+          <div class="log">
+            {% for entry in result.log %}
+            <p>{{ entry }}</p>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
+    </main>
+  </body>
+</html>
